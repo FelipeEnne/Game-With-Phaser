@@ -292,3 +292,20 @@ corrigida; portanto, não há atualização normal de versão para aplicar.
 Reavaliar quando o upstream publicar uma versão corrigida ou quando o advisory
 mudar. Até lá, manter o lockfile e acompanhar a auditoria antes de releases.
 
+---
+
+## GHSA-qxr8-q827-836c — glob (2026-12-10)
+
+O alerta #179 reporta `glob@13.0.7` em `package-lock.json`; a versão corrigida
+indicada pelo advisory é `14.0.6`. Jest 30.5.2 ainda declara `glob@^13.0.6`
+em `@jest/reporters`, `jest-config` e `jest-runtime`, então a correção fica
+limitada a overrides desses três consumidores. `test-exclude` permanece em
+`glob@10.5.0`, fora do intervalo afetado.
+
+### Validação e acompanhamento
+
+- `npm ci --ignore-scripts --no-audit --no-fund`: OK.
+- `npm test -- --runInBand`: 3 suítes e 11 testes passaram.
+- `npm run build`: OK; permanecem os avisos existentes de modo e tamanho dos bundles.
+- `npm audit`: não concluiu porque o endpoint de auditoria do npm retornou `EAI_AGAIN`.
+- Reavaliar e remover os overrides quando Jest publicar versões com suporte declarado a `glob@14`.
