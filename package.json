@@ -56,7 +56,19 @@
   "overrides": {
     "js-yaml": "^4.3.2",
     "qs": "^6.16.0",
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.1",
+    "@jest/reporters": {
+      "glob": "14.0.6"
+    },
+    "jest-config": {
+      "glob": "14.0.6",
+      "test-exclude": {
+        "glob": "10.5.0"
+      }
+    },
+    "jest-runtime": {
+      "glob": "14.0.6"
+    }
   },
   "dependencies": {
     "express": "^4.22.2",
